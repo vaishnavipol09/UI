@@ -1,154 +1,115 @@
+import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+
+const features = [
+  {
+    title: "Proven Industry Experience",
+    desc: "Successfully delivering projects across multiple industries with measurable results.",
+  },
+  {
+    title: "Transparent Communication",
+    desc: "Keeping clients informed at every stage with clear and honest collaboration.",
+  },
+  {
+    title: "Quality-Focused Development",
+    desc: "Building reliable, scalable, and high-performance solutions tailored to business needs.",
+  },
+  {
+    title: "Dedicated Customer Support",
+    desc: "Providing continuous assistance and long-term support even after project delivery.",
+  },
+];
+
 const TrustSection = () => {
   return (
-    <section className="w-full bg-[#f3f3f3] py-24">
-      
-      <div className="max-w-[1200px] mx-auto px-6">
-
+    <section className="py-24 bg-[#f7f7f8]">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <div className="text-center">
-          <h2 className="text-[42px] font-bold text-[#2b2b2b]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Why our clients trust us
           </h2>
 
-          <p className="max-w-[760px] mx-auto mt-5 text-[13px] leading-7 text-[#8a8a8a]">
-            Lorem ipsum dolor sit amet consectetur. Elementum nisl duis tortor sed.
-            Suspendisse lobortis vitae quis vehicula pellentesque sit id. Urna posuere
-            consequat velit vulputate faucibus pretium arcu accumsan sit.
-            Vel venenatis sapien.
+          <p className="mt-6 max-w-3xl mx-auto text-gray-500 leading-8">
+            We build long-term partnerships by delivering innovative solutions,
+            maintaining transparency, and consistently exceeding client
+            expectations through quality-driven results.
           </p>
-        </div>
+        </motion.div>
 
         {/* Content */}
-        <div className="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-
-          {/* LEFT IMAGES */}
-          <div className="flex justify-center">
-            
-            <div className="flex gap-4">
-
-              {/* Left Images */}
-              <div className="flex flex-col gap-4">
-
-                {/* Large Box */}
-                <div className="relative w-[220px] h-[220px] bg-[#dddddd] border border-[#c4c4c4] overflow-hidden">
-                  
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="0"
-                      y1="0"
-                      x2="100%"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="100%"
-                      y1="0"
-                      x2="0"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </div>
-
-                {/* Bottom Box */}
-                <div className="relative w-[180px] h-[140px] ml-12 bg-[#dddddd] border border-[#c4c4c4] overflow-hidden">
-                  
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="0"
-                      y1="0"
-                      x2="100%"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="100%"
-                      y1="0"
-                      x2="0"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </div>
-
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Left Images */}
+          <motion.div
+            initial={{ opacity: 0, x: -80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="relative flex justify-center"
+          >
+            <div className="relative w-[400px] h-[380px]">
+              {/* Top Left */}
+              <div className="absolute top-0 left-0 w-50 h-50 rounded-2xl overflow-hidden shadow-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1497366811353-6870744d04b2"
+                  alt=""
+                  className="w-full h-full object-cover hover:scale-110 transition duration-700"
+                />
               </div>
 
-              {/* Small Right Box */}
-              <div className="pt-6">
-                <div className="relative w-[110px] h-[150px] bg-[#dddddd] border border-[#c4c4c4] overflow-hidden">
-
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="0"
-                      y1="0"
-                      x2="100%"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-
-                  <svg className="absolute inset-0 w-full h-full">
-                    <line
-                      x1="100%"
-                      y1="0"
-                      x2="0"
-                      y2="100%"
-                      stroke="#b5b5b5"
-                      strokeWidth="1"
-                    />
-                  </svg>
-                </div>
+              {/* Top Right */}
+              <div className="absolute top-4 left-[210px] w-40 h-45 rounded-2xl overflow-hidden shadow-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1552664730-d307ca884978"
+                  alt=""
+                  className="w-full h-full object-cover hover:scale-110 transition duration-700"
+                />
               </div>
 
+              {/* Bottom */}
+              <div className="absolute top-[220px] left-8 w-45 h-45 rounded-2xl overflow-hidden shadow-xl">
+                <img
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                  alt=""
+                  className="w-full h-full object-cover hover:scale-110 transition duration-700"
+                />
+              </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* RIGHT CONTENT */}
-          <div>
+          {/* Right Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 80 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="space-y-8">
+              {features.map((item, index) => (
+                <div key={index} className="flex gap-4 group">
+                  <CheckCircle2
+                    size={22}
+                    className="text-emerald-500 mt-1 shrink-0 group-hover:scale-110 transition"
+                  />
 
-            {/* Item */}
-            {[1, 2, 3, 4].map((item) => (
-              <div key={item} className="flex gap-4 mb-8">
+                  <div>
+                    <h4 className="font-semibold text-lg text-gray-900">
+                      {item.title}
+                    </h4>
 
-                {/* Icon */}
-                <div className="mt-1">
-                  <div className="w-5 h-5 rounded-full border border-[#7d9d95] flex items-center justify-center">
-                    <div className="w-2 h-2 rounded-full bg-[#7d9d95]"></div>
+                    <p className="text-gray-500 mt-1">{item.desc}</p>
                   </div>
                 </div>
+              ))}
+            </div>
 
-                {/* Text */}
-                <div>
-                  <h4 className="text-[22px] font-semibold text-[#555] leading-8">
-                    Lorem ipsum dolor sit amet consectetur.
-                  </h4>
-
-                  <p className="mt-1 text-[18px] text-[#7a7a7a]">
-                    Elementum nisl duis tortor sed.
-                  </p>
-                </div>
-
-              </div>
-            ))}
-
-            {/* Button */}
-            <button className="mt-4 w-[120px] h-[48px] bg-black text-white text-[14px] font-semibold">
+            <button className="mt-10 bg-black text-white px-8 py-4 rounded-xl font-medium hover:scale-105 hover:shadow-2xl transition-all duration-300">
               Button
             </button>
-
-          </div>
-
+          </motion.div>
         </div>
       </div>
     </section>

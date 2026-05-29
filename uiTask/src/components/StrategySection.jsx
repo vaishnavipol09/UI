@@ -1,108 +1,82 @@
+import { motion } from "framer-motion";
+
+const stats = [
+  {
+    title: "Happy Clients",
+    value: "12K+",
+  },
+  {
+    title: "Business Growth",
+    value: "55%",
+  },
+  {
+    title: "Projects Delivered",
+    value: "5K+",
+  },
+  {
+    title: "Client Satisfaction",
+    value: "98%",
+  },
+];
+
 const StrategySection = () => {
   return (
-    <section className="w-full bg-[#f0eded] py-24">
-
-      <div className="max-w-[1100px] mx-auto px-6">
-
+    <section className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <div className="text-center">
-
-          <h2 className="text-[40px] leading-[1.3] font-bold text-[#2b2b2b] max-w-[700px] mx-auto">
-            Our business strategy has helped many businesses across the globe
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+            Our business strategy has helped many
+            <br />
+            businesses across the globe
           </h2>
 
-          <p className="mt-5 text-[13px] leading-7 text-[#7c7c7c] max-w-[760px] mx-auto">
-            Lorem ipsum dolor sit amet consectetur. Elementum nisl duis tortor sed.
-            Suspendisse lobortis vitae quis vehicula pellentesque sit id
+          <p className="mt-6 text-gray-500 max-w-3xl mx-auto leading-8">
+            We help businesses scale with innovative solutions, data-driven
+            strategies, and technology that delivers measurable results across
+            industries worldwide.
           </p>
-        </div>
+        </motion.div>
 
         {/* Stats */}
-        <div className="mt-14 grid grid-cols-2 md:grid-cols-4 border-y border-[#dddddd]">
-
-          {/* Item */}
-          <div className="py-6 text-center border-r border-[#dddddd]">
-            <h4 className="text-[14px] font-semibold text-[#2b2b2b]">
-              Clients
-            </h4>
-
-            <p className="mt-2 text-[18px] font-medium text-[#666]">
-              12K
-            </p>
-          </div>
-
-          {/* Item */}
-          <div className="py-6 text-center border-r border-[#dddddd]">
-            <h4 className="text-[14px] font-semibold text-[#2b2b2b]">
-              Annual growth
-            </h4>
-
-            <p className="mt-2 text-[18px] font-medium text-[#666]">
-              85%
-            </p>
-          </div>
-
-          {/* Item */}
-          <div className="py-6 text-center border-r border-[#dddddd]">
-            <h4 className="text-[14px] font-semibold text-[#2b2b2b]">
-              No of projects
-            </h4>
-
-            <p className="mt-2 text-[18px] font-medium text-[#666]">
-              8k
-            </p>
-          </div>
-
-          {/* Item */}
-          <div className="py-6 text-center">
-            <h4 className="text-[14px] font-semibold text-[#2b2b2b]">
-              Positive ratings
-            </h4>
-
-            <p className="mt-2 text-[18px] font-medium text-[#666]">
-              80%
-            </p>
-          </div>
-        </div>
-
-        {/* Image Placeholder */}
-        <div className="mt-10">
-
-          <div className="relative w-full h-[520px] bg-[#dddddd] border border-[#c8c8c8] overflow-hidden">
-
-            {/* Line 1 */}
-            <svg
-              className="absolute inset-0 w-full h-full"
-              preserveAspectRatio="none"
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6"
+        >
+          {stats.map((item, index) => (
+            <div
+              key={index}
+              className="text-center bg-gray-50 rounded-2xl py-8 border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
             >
-              <line
-                x1="0"
-                y1="0"
-                x2="100%"
-                y2="100%"
-                stroke="#b8b8b8"
-                strokeWidth="1"
-              />
-            </svg>
+              <h3 className="text-3xl font-bold text-black">{item.value}</h3>
 
-            {/* Line 2 */}
-            <svg
-              className="absolute inset-0 w-full h-full"
-              preserveAspectRatio="none"
-            >
-              <line
-                x1="100%"
-                y1="0"
-                x2="0"
-                y2="100%"
-                stroke="#b8b8b8"
-                strokeWidth="1"
-              />
-            </svg>
+              <p className="text-gray-500 mt-2">{item.title}</p>
+            </div>
+          ))}
+        </motion.div>
 
+        {/* Large Banner Image */}
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16"
+        >
+          <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+              alt="Business Team"
+              className="w-full h-[550px] md:h-[550px] object-cover hover:scale-105 transition-all duration-700"
+            />
           </div>
-        </div>
-
+        </motion.div>
       </div>
     </section>
   );

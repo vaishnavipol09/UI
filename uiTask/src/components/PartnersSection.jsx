@@ -1,72 +1,126 @@
+import { motion } from "framer-motion";
+import { FaAmazon, FaSpotify, FaMicrosoft } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+
+const partners = [
+  {
+    icon: FcGoogle,
+    name: "Google",
+  },
+  {
+    icon: FaAmazon,
+    name: "Amazon",
+  },
+  {
+    icon: FaMicrosoft,
+    name: "Microsoft",
+  },
+  {
+    icon: FaSpotify,
+    name: "Spotify",
+  },
+];
+
 const PartnersSection = () => {
   return (
-    <section className="w-full bg-[#f3f3f3] py-24">
-
-      <div className="max-w-[1100px] mx-auto px-6">
-
+    <section className="py-24 bg-[#f7f7f8]">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <div className="text-center">
-          <h2 className="text-[42px] font-bold text-[#2b2b2b]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
             Our Partners
           </h2>
-        </div>
+        </motion.div>
 
-        {/* Logos */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-20">
+        {/* Partner Cards */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+        >
+          {partners.map((partner, index) => {
+            const Icon = partner.icon;
 
-          {/* Logo 1 */}
-          <div className="flex items-center gap-3 opacity-50">
-            
-            <div className="relative w-7 h-7">
-              <div className="absolute left-0 top-0 w-4 h-7 bg-[#9c9c9c] rounded-l-full"></div>
-              <div className="absolute right-0 top-0 w-4 h-7 border border-[#9c9c9c] rounded-r-full"></div>
-            </div>
+            return (
+              <motion.div
+                key={index}
+                whileHover={{
+                  y: -8,
+                  scale: 1.03,
+                }}
+                transition={{ duration: 0.3 }}
+                className="bg-white rounded-3xl border border-gray-100 shadow-md hover:shadow-xl p-8 flex items-center justify-center gap-4"
+              >
+                {/* Google */}
+                {partner.name === "Google" && <FcGoogle className="text-5xl" />}
 
-            <span className="text-[26px] font-semibold text-[#8b8b8b]">
-              logoipsum
-            </span>
-          </div>
+                {/* Amazon */}
+                {partner.name === "Amazon" && (
+                  <svg
+                    viewBox="0 0 64 64"
+                    className="w-12 h-12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <text
+                      x="12"
+                      y="35"
+                      fontSize="60"
+                      fontWeight="bold"
+                      fill="black"
+                      fontFamily="Arial"
+                    >
+                      a
+                    </text>
 
-          {/* Logo 2 */}
-          <div className="flex items-center gap-3 opacity-50">
-            
-            <div className="relative w-7 h-7">
-              <div className="absolute left-0 top-0 w-4 h-7 bg-[#9c9c9c] rounded-l-full"></div>
-              <div className="absolute right-0 top-0 w-4 h-7 border border-[#9c9c9c] rounded-r-full"></div>
-            </div>
+                    <path
+                      d="M8 45 C20 55, 44 55, 56 45"
+                      stroke="#FF9900"
+                      strokeWidth="4"
+                      fill="none"
+                      strokeLinecap="round"
+                    />
 
-            <span className="text-[26px] font-semibold text-[#8b8b8b]">
-              logoipsum
-            </span>
-          </div>
+                    <path
+                      d="M48 42 L56 45 L51 50"
+                      stroke="#FF9900"
+                      strokeWidth="3"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
 
-          {/* Logo 3 */}
-          <div className="flex items-center gap-3 opacity-50">
-            
-            <div className="relative w-7 h-7">
-              <div className="absolute left-0 top-0 w-4 h-7 bg-[#9c9c9c] rounded-l-full"></div>
-              <div className="absolute right-0 top-0 w-4 h-7 border border-[#9c9c9c] rounded-r-full"></div>
-            </div>
+                {/* Microsoft */}
+                {partner.name === "Microsoft" && (
+                  <div className="grid grid-cols-2 gap-1 w-10 h-10">
+                    <div className="bg-[#F25022] rounded-sm"></div>
+                    <div className="bg-[#7FBA00] rounded-sm"></div>
+                    <div className="bg-[#00A4EF] rounded-sm"></div>
+                    <div className="bg-[#FFB900] rounded-sm"></div>
+                  </div>
+                )}
 
-            <span className="text-[26px] font-semibold text-[#8b8b8b]">
-              logoipsum
-            </span>
-          </div>
+                {/* Spotify */}
+                {partner.name === "Spotify" && (
+                  <div className="w-12 h-12 bg-[#1DB954] rounded-full flex items-center justify-center">
+                    <FaSpotify className="text-black text-2xl" />
+                  </div>
+                )}
 
-          {/* Logo 4 */}
-          <div className="flex items-center gap-3 opacity-50">
-            
-            <div className="relative w-7 h-7">
-              <div className="absolute left-0 top-0 w-4 h-7 bg-[#9c9c9c] rounded-l-full"></div>
-              <div className="absolute right-0 top-0 w-4 h-7 border border-[#9c9c9c] rounded-r-full"></div>
-            </div>
-
-            <span className="text-[26px] font-semibold text-[#8b8b8b]">
-              logoipsum
-            </span>
-          </div>
-
-        </div>
+                <span className="text-xl font-semibold text-gray-700">
+                  {partner.name}
+                </span>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );

@@ -1,96 +1,72 @@
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const testimonials = [
+  {
+    image: "https://randomuser.me/api/portraits/women/44.jpg",
+    name: "Jacqueline Wright",
+    role: "Customer",
+    review:
+      "Working with this team was a fantastic experience. Their professionalism and attention to detail exceeded our expectations.",
+  },
+  {
+    image: "https://randomuser.me/api/portraits/men/32.jpg",
+    name: "Michael Johnson",
+    role: "Customer",
+    review:
+      "The final product was delivered on time and perfectly matched our requirements. Highly recommended.",
+  },
+];
+
 const ClientsSection = () => {
   return (
-    <section className="w-full bg-[#f3f3f3] py-24">
-
-      <div className="max-w-[1200px] mx-auto px-6">
-
+    <section className="py-24 bg-[#f7f7f8]">
+      <div className="max-w-7xl mx-auto px-6">
         {/* Heading */}
-        <div className="text-center">
-          <h2 className="text-[42px] font-bold text-[#2b2b2b]">
-            Our happy clients
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+            Our Happy Clients
           </h2>
         </div>
 
         {/* Testimonials */}
-        <div className="mt-20 flex items-center justify-center gap-6">
-
+        <div className="flex items-center gap-6">
           {/* Left Arrow */}
-          <button className="w-10 h-10 rounded-full bg-[#e5e5e5] flex items-center justify-center text-[#777] hover:bg-[#d9d9d9] transition">
-            ←
+          <button className="hidden lg:flex w-12 h-12 rounded-full bg-white shadow-md items-center justify-center hover:shadow-xl transition">
+            <ChevronLeft />
           </button>
 
           {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 flex-1">
+            {testimonials.map((item, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ y: -6 }}
+                className="bg-white p-8 rounded-3xl shadow-md hover:shadow-xl transition-all duration-300"
+              >
+                <p className="text-gray-500 leading-8">{item.review}</p>
 
-            {/* Card 1 */}
-            <div className="bg-[#efefef] p-8 max-w-[480px]">
+                <div className="flex items-center gap-4 mt-6">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-14 h-14 rounded-full object-cover"
+                  />
 
-              <p className="text-[14px] leading-7 text-[#7a7a7a]">
-                Lorem ipsum dolor sit amet consectetur. Condimentum eget vitae
-                fagi sed urna sit sagittis interdum a. Blandit mattis mattis
-                lobortis ord. Facilisis dui sagittis tempor egestas pellentesque
-                eu maecenas. Risus lectus nisl.
-              </p>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">{item.name}</h4>
 
-              {/* User */}
-              <div className="flex items-center gap-4 mt-8">
-
-                {/* Avatar */}
-                <div className="w-12 h-12 rounded-full bg-[#cfcfcf] overflow-hidden flex items-center justify-center text-[#666] text-sm font-semibold">
-                  JW
+                    <p className="text-sm text-gray-500">{item.role}</p>
+                  </div>
                 </div>
-
-                {/* Info */}
-                <div>
-                  <h4 className="text-[16px] font-semibold text-[#2b2b2b]">
-                    Jacqueline Wright
-                  </h4>
-
-                  <p className="text-[13px] text-[#8a8a8a]">
-                    Customer
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-[#efefef] p-8 max-w-[480px]">
-
-              <p className="text-[14px] leading-7 text-[#7a7a7a]">
-                Lorem ipsum dolor sit amet consectetur. Condimentum eget vitae
-                fagi sed urna sit sagittis interdum a. Blandit mattis mattis
-                lobortis ord. Facilisis dui sagittis tempor egestas pellentesque
-                eu maecenas. Risus lectus nisl.
-              </p>
-
-              {/* User */}
-              <div className="flex items-center gap-4 mt-8">
-
-                {/* Avatar */}
-                <div className="w-12 h-12 rounded-full bg-[#cfcfcf] overflow-hidden flex items-center justify-center text-[#666] text-sm font-semibold">
-                  JW
-                </div>
-
-                {/* Info */}
-                <div>
-                  <h4 className="text-[16px] font-semibold text-[#2b2b2b]">
-                    Jacqueline Wright
-                  </h4>
-
-                  <p className="text-[13px] text-[#8a8a8a]">
-                    Customer
-                  </p>
-                </div>
-              </div>
-            </div>
-
+              </motion.div>
+            ))}
           </div>
 
           {/* Right Arrow */}
-          <button className="w-10 h-10 rounded-full bg-[#e5e5e5] flex items-center justify-center text-[#777] hover:bg-[#d9d9d9] transition">
-            →
+          <button className="hidden lg:flex w-12 h-12 rounded-full bg-white shadow-md items-center justify-center hover:shadow-xl transition">
+            <ChevronRight />
           </button>
-
         </div>
       </div>
     </section>
